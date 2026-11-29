@@ -1,0 +1,5 @@
+# SentinelLite — stdlib only, Python 3.8+
+# No pip install needed for local use: python run.py
+#
+# Vercel Python serverless runtime also uses no extra packages.
+# If Vercel ever requires an explicit file, this one satisfies it.

@@ -165,12 +165,8 @@ export function renderTimeline(box, readout, result) {
 
   draw();
   readout.replaceChildren("Move over the chart to read a time slot.");
-  let lastWidth = box.clientWidth;
   let rafId = 0;
   const observer = new ResizeObserver(() => {
-    const w = box.clientWidth;
-    if (!w || w === lastWidth) return;
-    lastWidth = w;
     cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(draw);
   });

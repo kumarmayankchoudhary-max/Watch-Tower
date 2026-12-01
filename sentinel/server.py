@@ -49,6 +49,7 @@ def make_handler(log_dir):
             # to talk to this server. Browsers still send that hostname, so refuse it.
             host = self.headers.get("Host", "")
             if not (host.rsplit(":", 1)[0] in ALLOWED_HOSTS):
+                self.close_connection = True
                 self._send(403, "text/plain; charset=utf-8", b"Forbidden host")
                 return False
             return True
@@ -80,6 +81,7 @@ def make_handler(log_dir):
                 return
             if urlsplit(self.path).path.startswith("/api/"):
                 return api.respond(self, "POST", log_dir)
+            self.close_connection = True
             self._send(405, "text/plain; charset=utf-8", b"Method not allowed")
 
         def log_message(self, fmt, *args):

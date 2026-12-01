@@ -165,9 +165,20 @@ export function renderTimeline(box, readout, result) {
 
   draw();
   readout.replaceChildren("Move over the chart to read a time slot.");
-  const observer = new ResizeObserver(draw);
+  let lastWidth = box.clientWidth;
+  let rafId = 0;
+  const observer = new ResizeObserver(() => {
+    const w = box.clientWidth;
+    if (!w || w === lastWidth) return;
+    lastWidth = w;
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(draw);
+  });
   observer.observe(box);
-  return () => observer.disconnect();
+  return () => {
+    cancelAnimationFrame(rafId);
+    observer.disconnect();
+  };
 }
 
 /** The key under the chart: severity shapes and what the bar colours mean. */

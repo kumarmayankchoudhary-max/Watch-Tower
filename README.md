@@ -147,7 +147,7 @@ sentinel/mitre.py         ATT&CK technique -> tactic lookups
 sentinel/loggen.py        synthetic log generator
 sentinel/report.py        alerts.json + report.md
 tests/                    unit, API, live-server, deploy-file and frontend-safety tests
-.github/workflows/        CI: tests on Python 3.9 / 3.11 / 3.12 + report upload
+.github/workflows/        CI: tests on Python 3.10 - 3.13 + report upload
 ```
 
 ## Add a rule

@@ -80,8 +80,9 @@ main:focus-visible { outline: none; }   /* focus is moved here after navigation;
 @media (max-width: 1040px) { .tools .where { display: none; } }
 @media (max-width: 760px) {
   .top-row { padding-top: 10px; }
-  .pages { order: 3; width: 100%; overflow-x: auto; margin: 0 -4px; }
-  #nav a { height: 46px; }
+  .pages { order: 3; width: 100%; margin: 4px -4px 0; }
+  #nav { width: 100%; flex-wrap: wrap; }
+  #nav a { height: 42px; padding: 0 10px; }
   .tools { margin-left: auto; }
 }
 
